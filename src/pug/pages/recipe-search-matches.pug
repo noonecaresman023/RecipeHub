@@ -1,0 +1,53 @@
+extends ../layouts/base.pug
+
+block config
+  - var pageTitle = 'Recipe Matches'
+  - var pageSlug = 'recipe-search-matches'
+
+block prepend scripts
+  script(src="assets/js/recipes.js", defer)
+  script(src="assets/js/results.js", defer)
+
+block content
+  section.results-top
+    .results-heading
+      p.eyebrow YOU'RE IN THE RIGHT PLACE
+      h1 Recipe Matches
+      p.muted#resultCount 3 delicious recipes to explore.
+    a.btn.btn-outline(href="search-recipes.html") ← Edit Filters
+  section.results-toolbar
+    label(for="sortBy") Sort by
+    select#sortBy
+      option(value="recommended") Recommended
+      option(value="quickest") Cooking time: quickest
+      option(value="name") Name (A–Z)
+    span.muted#filterSummary Browse featured recipes
+  section.recipe-grid#resultsGrid(aria-live="polite")
+    article.recipe-card(data-recipe="lemon-garlic-pasta",data-time="25",data-title="Lemon Garlic Pasta",data-diet="Vegetarian")
+      .image-placeholder.recipe-image [image] pasta photo
+      .recipe-body
+        span.recipe-tag Vegetarian
+        h3 Lemon Garlic Pasta
+        p.muted 25 min · Easy
+        .button-row
+          a.btn.btn-coral(href="recipe-details.html") View Recipe →
+          button.btn.btn-dark(type="button",data-save="lemon-garlic-pasta") Save Recipe
+    article.recipe-card(data-recipe="tomato-soup",data-time="30",data-title="Creamy Tomato Soup",data-diet="Vegetarian")
+      .image-placeholder.recipe-image [image] soup photo
+      .recipe-body
+        span.recipe-tag Vegetarian
+        h3 Creamy Tomato Soup
+        p.muted 30 min · Easy
+        .button-row
+          a.btn.btn-coral(href="recipe-details.html?recipe=tomato-soup") View Recipe →
+          button.btn.btn-dark(type="button",data-save="tomato-soup") Save Recipe
+    article.recipe-card(data-recipe="mango-bowl",data-time="35",data-title="Mango Chicken Bowl",data-diet="High Protein")
+      .image-placeholder.recipe-image [image] rice bowl photo
+      .recipe-body
+        span.recipe-tag High Protein
+        h3 Mango Chicken Bowl
+        p.muted 35 min · Easy
+        .button-row
+          a.btn.btn-coral(href="recipe-details.html?recipe=mango-bowl") View Recipe →
+          button.btn.btn-dark(type="button",data-save="mango-bowl") Save Recipe
+  p#noResults.empty-state(hidden) No recipes matched. <a href="search-recipes.html">Clear filters and try again →</a>

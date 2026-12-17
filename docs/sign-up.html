@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFFAEF">
+    <title>Create an Account | RecipeHub</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages/sign-up.css">
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/auth.js" defer></script>
+  </head>
+  <body data-page="sign-up">
+    <header class="site-header">
+      <div class="nav-inner"><a class="logo" href="home.html" aria-label="RecipeHub Home">Recipe<span>Hub</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="search-recipes.html">Find Recipes</a><a href="recipe-search-matches.html">Recipes</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" id="profileToggle" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profileMenu">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" fill="currentColor"></circle>
+              <path d="M3 21v-3c0-4 4-6 9-6s9 2 9 6v3z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="profile-menu" id="profileMenu" hidden><strong>Your RecipeHub</strong><small>Demo account</small><a href="sign-in.html">Sign in</a><a href="sign-up.html">Create an account</a><a href="search-recipes.html">Find recipes</a>
+            <button id="signOut" type="button">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="auth-grid">
+        <div class="auth-aside">
+          <p class="eyebrow">WELCOME TO RECIPEHUB</p>
+          <h1>Start cooking something great.</h1>
+          <p>Create your profile to begin saving favorite recipes and planning delicious meals.</p>
+          <div class="image-placeholder auth-image">[image] kitchen illustration</div>
+        </div>
+        <div class="form-card">
+          <h2>Create an Account</h2>
+          <p class="muted">Join RecipeHub today.</p>
+          <form id="signupForm">
+            <label for="displayName">Display Name</label>
+            <input id="displayName" name="displayName" autocomplete="name" placeholder="e.g. Jane Doe" required minlength="2">
+            <label for="signupEmail">Email Address</label>
+            <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label for="signupPassword">Password</label>
+            <div class="password-wrap">
+              <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" required>
+              <button class="show-pass" type="button" data-toggle-password="signupPassword" aria-label="Show password">Show</button>
+            </div>
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrap">
+              <input id="confirmPassword" name="confirm" type="password" autocomplete="new-password" minlength="6" required>
+              <button class="show-pass" type="button" data-toggle-password="confirmPassword" aria-label="Show password">Show</button>
+            </div>
+            <p class="form-message" id="signupMessage" role="status"></p>
+            <button class="btn btn-coral btn-full" type="submit">Create Account →</button>
+          </form>
+          <p class="auth-bottom">Already have an account? <a href="sign-in.html">Sign In</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner"><span>© RecipeHub · Desktop wireframe prototype</span><a href="index.html">Welcome</a><a href="search-recipes.html">Find Recipes</a></div>
+    </footer>
+  </body>
+</html>

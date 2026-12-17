@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFFAEF">
+    <title>Recipe Matches | RecipeHub</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages/recipe-search-matches.css">
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/recipes.js" defer></script>
+    <script src="assets/js/results.js" defer></script>
+  </head>
+  <body data-page="recipe-search-matches">
+    <header class="site-header">
+      <div class="nav-inner"><a class="logo" href="home.html" aria-label="RecipeHub Home">Recipe<span>Hub</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="search-recipes.html">Find Recipes</a><a href="recipe-search-matches.html">Recipes</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" id="profileToggle" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profileMenu">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" fill="currentColor"></circle>
+              <path d="M3 21v-3c0-4 4-6 9-6s9 2 9 6v3z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="profile-menu" id="profileMenu" hidden><strong>Your RecipeHub</strong><small>Demo account</small><a href="sign-in.html">Sign in</a><a href="sign-up.html">Create an account</a><a href="search-recipes.html">Find recipes</a>
+            <button id="signOut" type="button">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="results-top">
+        <div class="results-heading">
+          <p class="eyebrow">YOU'RE IN THE RIGHT PLACE</p>
+          <h1>Recipe Matches</h1>
+          <p class="muted" id="resultCount">3 delicious recipes to explore.</p>
+        </div><a class="btn btn-outline" href="search-recipes.html">← Edit Filters</a>
+      </section>
+      <section class="results-toolbar">
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy">
+          <option value="recommended">Recommended</option>
+          <option value="quickest">Cooking time: quickest</option>
+          <option value="name">Name (A–Z)</option>
+        </select><span class="muted" id="filterSummary">Browse featured recipes</span>
+      </section>
+      <section class="recipe-grid" id="resultsGrid" aria-live="polite">
+        <article class="recipe-card" data-recipe="lemon-garlic-pasta" data-time="25" data-title="Lemon Garlic Pasta" data-diet="Vegetarian">
+          <div class="image-placeholder recipe-image">[image] pasta photo</div>
+          <div class="recipe-body"><span class="recipe-tag">Vegetarian</span>
+            <h3>Lemon Garlic Pasta</h3>
+            <p class="muted">25 min · Easy</p>
+            <div class="button-row"><a class="btn btn-coral" href="recipe-details.html">View Recipe →</a>
+              <button class="btn btn-dark" type="button" data-save="lemon-garlic-pasta">Save Recipe</button>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card" data-recipe="tomato-soup" data-time="30" data-title="Creamy Tomato Soup" data-diet="Vegetarian">
+          <div class="image-placeholder recipe-image">[image] soup photo</div>
+          <div class="recipe-body"><span class="recipe-tag">Vegetarian</span>
+            <h3>Creamy Tomato Soup</h3>
+            <p class="muted">30 min · Easy</p>
+            <div class="button-row"><a class="btn btn-coral" href="recipe-details.html?recipe=tomato-soup">View Recipe →</a>
+              <button class="btn btn-dark" type="button" data-save="tomato-soup">Save Recipe</button>
+            </div>
+          </div>
+        </article>
+        <article class="recipe-card" data-recipe="mango-bowl" data-time="35" data-title="Mango Chicken Bowl" data-diet="High Protein">
+          <div class="image-placeholder recipe-image">[image] rice bowl photo</div>
+          <div class="recipe-body"><span class="recipe-tag">High Protein</span>
+            <h3>Mango Chicken Bowl</h3>
+            <p class="muted">35 min · Easy</p>
+            <div class="button-row"><a class="btn btn-coral" href="recipe-details.html?recipe=mango-bowl">View Recipe →</a>
+              <button class="btn btn-dark" type="button" data-save="mango-bowl">Save Recipe</button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <p class="empty-state" id="noResults" hidden>No recipes matched. <a href="search-recipes.html">Clear filters and try again →</a></p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner"><span>© RecipeHub · Desktop wireframe prototype</span><a href="index.html">Welcome</a><a href="search-recipes.html">Find Recipes</a></div>
+    </footer>
+  </body>
+</html>

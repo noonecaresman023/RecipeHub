@@ -1,0 +1,38 @@
+extends ../layouts/base.pug
+
+block config
+  - var pageTitle = 'Find a Recipe'
+  - var pageSlug = 'search-recipes'
+
+block prepend scripts
+  script(src="assets/js/search.js", defer)
+
+block content
+  section.search-intro
+    p.eyebrow RECIPE DISCOVERY
+    h1 Find a Recipe
+    p.muted Search for something delicious using keywords, diet, or cooking time.
+  section.search-area
+    .search-decor
+      .image-placeholder [image] fresh ingredients
+      h2 A great meal starts with a great idea.
+      p Find recipes that fit your taste and your schedule.
+    .search-panel
+      form#searchForm(action="recipe-search-matches.html",method="get")
+        label(for="keywords") Keywords
+        input#keywords(type="search",name="keywords",placeholder="e.g. pasta, egg, rice")
+        label(for="diet") Dietary Preference
+        select#diet(name="diet")
+          option(value="Any") Any
+          option(value="Vegetarian") Vegetarian
+          option(value="Vegan") Vegan
+          option(value="High Protein") High Protein
+          option(value="No Preference") No Preference
+        label(for="time") Cooking Time
+        select#time(name="time")
+          option(value="Any") Any
+          option(value="Under 15 min") Under 15 min
+          option(value="Under 30 min") Under 30 min
+          option(value="Under 60 min") Under 60 min
+        button.btn.btn-mint.btn-full(type="submit") Show Matching Recipes →
+        button.btn-reset(type="reset") Clear Filters

@@ -1,0 +1,62 @@
+extends ../layouts/base.pug
+
+block config
+  - var pageTitle = 'Home'
+  - var pageSlug = 'home'
+
+block prepend scripts
+  script(src="assets/js/recipes.js", defer)
+
+block content
+  section.home-hero
+    .home-hero-copy
+      p.eyebrow WHAT'S COOKING?
+      h1 Find something <span>delicious</span> today!
+      p Your next favorite recipe is only a click away.
+      .button-row
+        a.btn.btn-coral(href="search-recipes.html") Explore Recipes →
+        a.btn.btn-mint(href="sign-up.html") + Share a Recipe
+    .hero-visual.image-placeholder [image] featured dish
+  section.content-section
+    .section-heading
+      h2 Quick Categories
+      a.text-link(href="search-recipes.html") View all →
+    .category-row
+      a.category-chip(href="search-recipes.html?category=Breakfast") Breakfast
+      a.category-chip(href="search-recipes.html?category=Lunch") Lunch
+      a.category-chip(href="search-recipes.html?category=Dinner") Dinner
+      a.category-chip(href="search-recipes.html?category=Meat") Meat
+      a.category-chip(href="search-recipes.html?category=Vegan") Vegan
+      a.category-chip(href="search-recipes.html?category=Quick") Quick
+  section.content-section
+    .section-heading
+      h2 Featured Recipes
+      p.muted Check out our current featured recipes!
+    .recipe-grid
+      article.recipe-card
+        .image-placeholder.recipe-image [image] pasta photo
+        .recipe-body
+          span.recipe-tag Vegetarian
+          h3 Lemon Garlic Pasta
+          p.muted 25 min · Easy
+          .button-row
+            a.btn.btn-coral(href="recipe-details.html") View Recipe →
+            button.btn.btn-dark(type="button",data-save="lemon-garlic-pasta") Save Recipe
+      article.recipe-card
+        .image-placeholder.recipe-image [image] soup photo
+        .recipe-body
+          span.recipe-tag Warm & cozy
+          h3 Creamy Tomato Soup
+          p.muted 30 min · Easy
+          .button-row
+            a.btn.btn-coral(href="recipe-details.html?recipe=tomato-soup") View Recipe →
+            button.btn.btn-dark(type="button",data-save="tomato-soup") Save Recipe
+      article.recipe-card
+        .image-placeholder.recipe-image [image] bowl photo
+        .recipe-body
+          span.recipe-tag Quick meal
+          h3 Mango Chicken Bowl
+          p.muted 35 min · Easy
+          .button-row
+            a.btn.btn-coral(href="recipe-details.html?recipe=mango-bowl") View Recipe →
+            button.btn.btn-dark(type="button",data-save="mango-bowl") Save Recipe

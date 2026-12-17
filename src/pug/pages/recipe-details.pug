@@ -1,0 +1,58 @@
+extends ../layouts/base.pug
+
+block config
+  - var pageTitle = 'Recipe Details'
+  - var pageSlug = 'recipe-details'
+
+block prepend scripts
+  script(src="assets/js/recipes.js", defer)
+  script(src="assets/js/details.js", defer)
+
+block content
+  section.details-grid
+    .details-main
+      .image-placeholder.details-image [image] food image
+      .details-heading
+        p.eyebrow FEATURED RECIPE
+        h1#recipeTitle Lemon Garlic Pasta
+        p.muted#recipeMeta Vegetarian · 25 min · Easy
+        .button-row
+          button.btn.btn-dark(type="button",data-save="lemon-garlic-pasta",id="detailsSave") ♡ Save Recipe
+          button.btn.btn-coral(type="button",id="addMeal") + Add to Meal Plan
+      section.details-card
+        h2 Ingredients
+        ul.ingredients-list#ingredients
+          li 200g pasta
+          li 2 cloves garlic
+          li 1 lemon
+          li 2 tbsp olive oil
+          li Parmesan to taste
+      section.details-card
+        h2 Step-by-step Instructions
+        ol.steps-list#instructions
+          li Boil the pasta in salted water until al dente.
+          li Sauté chopped garlic in olive oil.
+          li Add lemon juice and a little pasta water.
+          li Toss pasta with sauce and finish with parmesan.
+    aside.details-sidebar
+      h2 Ready to cook?
+      p Save the recipe or add it to your plan for a day of the week.
+      .meal-plan-status#mealStatus Nothing planned yet.
+      a.btn.btn-mint(href="recipe-search-matches.html") ← Back to Recipes
+      .demo-note Your saved recipes and meal plan are stored in this browser.
+  dialog#mealDialog
+    form#mealForm(method="dialog")
+      h2 Add to Meal Plan
+      p#mealRecipeLabel Lemon Garlic Pasta
+      label(for="mealDay") Choose a day
+      select#mealDay(name="day")
+        option Monday
+        option Tuesday
+        option Wednesday
+        option Thursday
+        option Friday
+        option Saturday
+        option Sunday
+      .button-row
+        button.btn.btn-coral(type="submit") Add to Plan
+        button.btn.btn-outline(type="button",id="cancelMeal") Cancel

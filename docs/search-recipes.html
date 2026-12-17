@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFFAEF">
+    <title>Find a Recipe | RecipeHub</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages/search-recipes.css">
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/search.js" defer></script>
+  </head>
+  <body data-page="search-recipes">
+    <header class="site-header">
+      <div class="nav-inner"><a class="logo" href="home.html" aria-label="RecipeHub Home">Recipe<span>Hub</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="search-recipes.html">Find Recipes</a><a href="recipe-search-matches.html">Recipes</a></nav>
+        <div class="nav-actions">
+          <button class="icon-button" id="profileToggle" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profileMenu">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" fill="currentColor"></circle>
+              <path d="M3 21v-3c0-4 4-6 9-6s9 2 9 6v3z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="profile-menu" id="profileMenu" hidden><strong>Your RecipeHub</strong><small>Demo account</small><a href="sign-in.html">Sign in</a><a href="sign-up.html">Create an account</a><a href="search-recipes.html">Find recipes</a>
+            <button id="signOut" type="button">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="search-intro">
+        <p class="eyebrow">RECIPE DISCOVERY</p>
+        <h1>Find a Recipe</h1>
+        <p class="muted">Search for something delicious using keywords, diet, or cooking time.</p>
+      </section>
+      <section class="search-area">
+        <div class="search-decor">
+          <div class="image-placeholder">[image] fresh ingredients</div>
+          <h2>A great meal starts with a great idea.</h2>
+          <p>Find recipes that fit your taste and your schedule.</p>
+        </div>
+        <div class="search-panel">
+          <form id="searchForm" action="recipe-search-matches.html" method="get">
+            <label for="keywords">Keywords</label>
+            <input id="keywords" type="search" name="keywords" placeholder="e.g. pasta, egg, rice">
+            <label for="diet">Dietary Preference</label>
+            <select id="diet" name="diet">
+              <option value="Any">Any</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Vegan">Vegan</option>
+              <option value="High Protein">High Protein</option>
+              <option value="No Preference">No Preference</option>
+            </select>
+            <label for="time">Cooking Time</label>
+            <select id="time" name="time">
+              <option value="Any">Any</option>
+              <option value="Under 15 min">Under 15 min</option>
+              <option value="Under 30 min">Under 30 min</option>
+              <option value="Under 60 min">Under 60 min</option>
+            </select>
+            <button class="btn btn-mint btn-full" type="submit">Show Matching Recipes →</button>
+            <button class="btn-reset" type="reset">Clear Filters</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner"><span>© RecipeHub · Desktop wireframe prototype</span><a href="index.html">Welcome</a><a href="search-recipes.html">Find Recipes</a></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "recipehub-desktop-wireframe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop-first multi-page RecipeHub Pug wireframe",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --watch",
+    "serve": "npx serve docs"
+  },
+  "devDependencies": {
+    "pug": "^3.0.3"
+  }
+}

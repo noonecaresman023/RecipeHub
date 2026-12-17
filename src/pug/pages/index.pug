@@ -1,0 +1,24 @@
+extends ../layouts/base.pug
+
+block config
+  - var pageTitle = 'Welcome'
+  - var pageSlug = 'index'
+
+block prepend scripts
+
+block content
+  section.welcome-layout
+    .welcome-copy
+      p.eyebrow DISCOVER · COOK · SHARE
+      h1 Good Food.<br>Great Ideas.<br><span>All-in-One Hub.</span>
+      p.lead Discover recipes, save favorites, plan your next meal, and find inspiration—all in RecipeHub.
+      .button-row
+        a.btn.btn-coral(href="sign-up.html") Get Started →
+        a.btn.btn-mint(href="sign-in.html") Sign In →
+      p.demo-note No account needed to preview. <a href="home.html">Browse as guest →</a>
+    .welcome-image.image-placeholder(role="img",aria-label="Decorative image placeholder") [image] food / recipe hero
+    aside.welcome-side
+      span.pill Fresh inspiration
+      h2 From “what's cooking?” to “let's eat!”
+      p Explore recipes, discover quick meals, and plan something delicious.
+      a.text-link(href="search-recipes.html") Explore recipes →
