@@ -30,46 +30,6 @@ Open the localhost URL printed by `serve` (often `http://localhost:3000`).
 
 For automatic rebuilding while you edit Pug/CSS/JS, run `npm run dev` in another terminal. Keep the local web server running and refresh your browser after edits.
 
-## GitHub Pages
-
-The ZIP **already contains precompiled static HTML in `docs/`**, so you do not need Node.js to publish it.
-
-1. Create a GitHub repository and upload the entire extracted project.
-2. In **Settings → Pages**, choose **Deploy from a branch**.
-3. Choose branch `main`, folder `/docs`, and save.
-4. Open the GitHub Pages URL after deployment finishes.
-
-If you change `.pug` source, run `npm run build` and commit the updated `docs/` output too.
-
-## Structure
-
-```text
-src/
-  pug/
-    layouts/base.pug
-    includes/navbar.pug
-    includes/footer.pug
-    pages/index.pug
-    pages/sign-up.pug
-    pages/sign-in.pug
-    pages/home.pug
-    pages/search-recipes.pug
-    pages/recipe-search-matches.pug
-    pages/recipe-details.pug
-  css/
-    base.css
-    pages/<one stylesheet per page>.css
-  js/
-    common.js
-    auth.js
-    recipes.js
-    search.js
-    results.js
-    details.js
-scripts/build.js
-docs/       # GitHub Pages output
-```
-
 ## Palette
 
 - Background `#FFFAEF`
