@@ -1,0 +1,20 @@
+extends ../layouts/base.pug
+block config
+  - var pageTitle = 'Meal Planner'
+  - var pageSlug = 'meal-planner'
+block prepend scripts
+  script(src="assets/js/account.js", defer)
+block content
+  section.account-title
+    div
+      p.eyebrow YOUR WEEKLY MENU
+      h1 Meal Planner
+      p.muted Plan a meal for each day of the week.
+    a.btn.btn-mint(href="profile.html") ← Back to Profile
+  section.account-card
+    p.muted Select a recipe for each day and save your weekly plan.
+    form#plannerForm
+      .planner-grid#plannerGrid
+      button.btn.btn-coral(type="submit") Save My Meal Plan
+      button.btn.btn-outline#clearPlanner(type="button") Clear Plan
+    p.demo-note Recipe suggestions come from RecipeHub plus recipes you created.

@@ -1,0 +1,74 @@
+extends ../layouts/base.pug
+block config
+  - var pageTitle = 'My Profile'
+  - var pageSlug = 'profile'
+block prepend scripts
+  script(src="assets/js/account.js", defer)
+block content
+  section.account-title
+    div
+      p.eyebrow MY RECIPEHUB ACCOUNT
+      h1 My Profile
+      p.muted Manage your cooking profile and explore your collection.
+    a.btn.btn-mint(href="saved-recipes.html") ♡ View Saved Recipes
+  .account-layout
+    aside.profile-card
+      .avatar-circle DU
+      h2#profileName Demo User
+      p.muted#profileEmail demo@recipehub.com
+      span.pill Home Cook
+      p#profileBio.profile-bio I enjoy finding easy, delicious meals to make at home.
+      .stats-row
+        a(href="saved-recipes.html")
+          strong#savedCount 0
+          small Saved
+        a(href="my-recipes.html")
+          strong#ownCount 0
+          small My Recipes
+        a(href="meal-planner.html")
+          strong#planCount 0
+          small Planned
+    div.profile-details
+      section.account-card
+        .card-top
+          h2 Account Information
+          button.btn.btn-outline#editProfileBtn(type="button") Edit Profile
+        form#profileForm
+          label(for="displayName") Display Name
+          input#displayName(name="name",required,disabled)
+          label(for="displayEmail") Email Address
+          input#displayEmail(type="email",disabled)
+          label(for="displayBio") About Me
+          textarea#displayBio(name="bio",rows="3",disabled)
+          button.btn.btn-coral#saveProfileBtn(type="submit",hidden) Save Changes
+      section.account-card
+        h2 Cooking Preferences
+        form#preferencesForm
+          label(for="dietPreference") Dietary Preference
+          select#dietPreference(name="diet")
+            option Any
+            option Vegetarian
+            option Vegan
+            option High Protein
+          label(for="cookPreference") Preferred Cooking Time
+          select#cookPreference(name="time")
+            option Any
+            option Under 15 minutes
+            option Under 30 minutes
+            option Under 60 minutes
+          label(for="cuisinePreference") Favorite Cuisine
+          select#cuisinePreference(name="cuisine")
+            option Any
+            option Italian
+            option Asian
+            option Mexican
+            option American
+          button.btn.btn-dark(type="submit") Save Preferences
+      section.account-card
+        h2 Quick Links
+        .quick-links
+          a(href="saved-recipes.html") ♡ Saved Recipes →
+          a(href="my-recipes.html") ◈ My Shared Recipes →
+          a(href="meal-planner.html") ▦ Meal Planner →
+          button#profileLogout(type="button") Log Out →
+      p.demo-note Demo only. Your preferences and recipes are stored in this browser, not on a server.

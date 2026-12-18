@@ -1,1 +1,3 @@
 .auth-grid{display:grid;grid-template-columns:1fr 460px;gap:80px;align-items:center;max-width:1050px;margin:30px auto}.auth-aside>p:not(.eyebrow){color:var(--muted)}.auth-image{height:250px;margin-top:32px}.form-card{padding:44px}.form-card .demo-note{margin-top:25px;text-align:center}@media(max-width:850px){.auth-grid{grid-template-columns:1fr;gap:18px}.auth-image{display:none}.form-card{padding:26px}}
+
+.demo-credentials{margin-top:22px;padding:18px;border:1px solid #BEDBC5;background:#EFF6EF;border-radius:14px}.demo-credentials strong{color:var(--green)}.demo-credentials p{font-size:13px;margin:7px 0}.demo-credentials .btn{margin-top:5px}

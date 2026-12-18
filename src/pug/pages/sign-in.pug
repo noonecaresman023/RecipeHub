@@ -27,4 +27,9 @@ block content
         p.form-message#signinMessage(role="status")
         button.btn.btn-coral.btn-full(type="submit") Sign In →
       p.auth-bottom New to RecipeHub? <a href="sign-up.html">Create an Account</a>
-      p.demo-note This is a clickable demo; it does not authenticate with a server.
+      div.demo-credentials
+        strong Try a Demo Account
+        p Email: demo@recipehub.com
+        p Password: RecipeHub123!
+        button.btn.btn-mint#fillDemo(type="button") Fill Demo Credentials
+      p.demo-note Demo only — no server authentication or password storage.

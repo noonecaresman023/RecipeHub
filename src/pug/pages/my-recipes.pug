@@ -1,0 +1,38 @@
+extends ../layouts/base.pug
+block config
+  - var pageTitle = 'My Recipes'
+  - var pageSlug = 'my-recipes'
+block prepend scripts
+  script(src="assets/js/account.js", defer)
+block content
+  section.account-title
+    div
+      p.eyebrow RECIPES YOU SHARE
+      h1 My Recipes
+      p.muted Create and manage your own recipes (demo account).
+    a.btn.btn-mint(href="profile.html") ← Back to Profile
+  .account-layout
+    section.account-card
+      h2 Share a Recipe
+      form#myRecipeForm
+        input#ownRecipeId(type="hidden")
+        label(for="ownTitle") Recipe Name
+        input#ownTitle(name="title",placeholder="e.g. Weekend Pancakes",required)
+        label(for="ownCategory") Category
+        select#ownCategory(name="category")
+          option Breakfast
+          option Lunch
+          option Dinner
+          option Dessert
+        label(for="ownMinutes") Cooking Time (minutes)
+        input#ownMinutes(name="minutes",type="number",min="1",max="600",value="25",required)
+        label(for="ownIngredients") Ingredients
+        textarea#ownIngredients(name="ingredients",placeholder="One ingredient per line",rows="4",required)
+        label(for="ownInstructions") Instructions
+        textarea#ownInstructions(name="instructions",placeholder="Write steps for cooking",rows="4",required)
+        button.btn.btn-coral(type="submit") Save My Recipe
+        button.btn.btn-outline#clearOwn(type="button") Clear Form
+    section.account-card
+      h2 Published Recipes
+      p.muted Your recipes will appear below and can be edited or deleted.
+      .own-list#ownList

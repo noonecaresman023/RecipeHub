@@ -1,0 +1,1 @@
+.planner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:22px 0}.day-row{border:1px solid var(--outline);padding:14px;border-radius:12px;background:#FFFAEF}.day-row label{margin:0 0 8px}.day-row select{background:white}@media(max-width:650px){.planner-grid{grid-template-columns:1fr}}

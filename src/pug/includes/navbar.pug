@@ -5,15 +5,22 @@ header.site-header
       a(href="home.html") Home
       a(href="search-recipes.html") Find Recipes
       a(href="recipe-search-matches.html") Recipes
+      a.account-only(href="saved-recipes.html",hidden) Saved
     .nav-actions
+      span.nav-account#navAccount
       button.icon-button#profileToggle(type="button",aria-label="Open profile menu",aria-expanded="false",aria-controls="profileMenu")
         svg(viewBox="0 0 24 24",width="26",height="26",aria-hidden="true")
           circle(cx="12",cy="7",r="4",fill="currentColor")
           path(d="M3 21v-3c0-4 4-6 9-6s9 2 9 6v3z",fill="currentColor")
       .profile-menu#profileMenu(hidden)
-        strong Your RecipeHub
-        small Demo account
-        a(href="sign-in.html") Sign in
-        a(href="sign-up.html") Create an account
-        a(href="search-recipes.html") Find recipes
-        button#signOut(type="button") Sign out
+        strong#menuGreeting RecipeHub
+        small#menuSubtitle Guest
+        a.guest-only(href="sign-in.html") Sign In
+        a.guest-only(href="sign-up.html") Create an Account
+        a.account-only(href="profile.html",hidden) My Profile
+        a.account-only(href="saved-recipes.html",hidden) ♡ Saved Recipes
+        a.account-only(href="my-recipes.html",hidden) My Recipes
+        a.account-only(href="meal-planner.html",hidden) Meal Planner
+        .menu-separator
+        a(href="search-recipes.html") Find Recipes
+        button#signOut.account-only(type="button",hidden) Log Out

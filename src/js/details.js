@@ -9,7 +9,7 @@
   document.getElementById('detailsSave').dataset.save=id;window.refreshRecipeButtons?.();
   const dialog=document.getElementById('mealDialog');document.getElementById('mealRecipeLabel').textContent=r.title;
   const status=document.getElementById('mealStatus');
-  function refresh(){let items={};try{items=JSON.parse(localStorage.getItem('recipehubMeals')||'{}')}catch{};const list=Object.entries(items).map(([day,title])=>day+': '+title);status.textContent=list.length?list.join(' · '):'Nothing planned yet.'}
-  document.getElementById('addMeal').addEventListener('click',()=>dialog.showModal());document.getElementById('cancelMeal').addEventListener('click',()=>dialog.close());
-  document.getElementById('mealForm').addEventListener('submit',e=>{e.preventDefault();let items={};try{items=JSON.parse(localStorage.getItem('recipehubMeals')||'{}')}catch{};items[document.getElementById('mealDay').value]=r.title;localStorage.setItem('recipehubMeals',JSON.stringify(items));dialog.close();refresh();window.showToast?.('Added to meal plan!')});refresh();
+  function refresh(){let items=RecipeHub.get('Meals',{});const list=Object.entries(items).map(([day,title])=>day+': '+title);status.textContent=list.length?list.join(' · '):'Nothing planned yet.'}
+  document.getElementById('addMeal').addEventListener('click',()=>{if(!RecipeHub.getUser()){location.href='sign-in.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);return}dialog.showModal()});document.getElementById('cancelMeal').addEventListener('click',()=>dialog.close());
+  document.getElementById('mealForm').addEventListener('submit',e=>{e.preventDefault();let items=RecipeHub.get('Meals',{});items[document.getElementById('mealDay').value]=r.title;RecipeHub.set('Meals',items);dialog.close();refresh();window.showToast?.('Added to meal plan!')});refresh();
 })();

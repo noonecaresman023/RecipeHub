@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const pug = require('pug');
 const root = path.resolve(__dirname, '..');
-const pages = ['index','sign-up','sign-in','home','search-recipes','recipe-search-matches','recipe-details'];
+const pages = ['index','sign-up','sign-in','home','search-recipes','recipe-search-matches','recipe-details','profile','saved-recipes','my-recipes','meal-planner'];
 function copy(source, destination) {
   fs.mkdirSync(destination, {recursive:true});
   for(const entry of fs.readdirSync(source,{withFileTypes:true})) {

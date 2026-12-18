@@ -1,0 +1,31 @@
+extends ../layouts/base.pug
+block config
+  - var pageTitle = 'Saved Recipes'
+  - var pageSlug = 'saved-recipes'
+block prepend scripts
+  script(src="assets/js/recipes.js", defer)
+  script(src="assets/js/account.js", defer)
+block content
+  section.account-title
+    div
+      p.eyebrow YOUR COLLECTION
+      h1 ♡ Saved Recipes
+      p.muted Recipes you've bookmarked to cook later.
+    a.btn.btn-coral(href="search-recipes.html") + Explore Recipes
+  section.account-card
+    .saved-toolbar
+      div
+        label(for="savedSearch") Search Saved Recipes
+        input#savedSearch(type="search",placeholder="Search recipe names...")
+      div
+        label(for="savedSort") Sort By
+        select#savedSort
+          option(value="recent") Recently Saved
+          option(value="name") Recipe Name
+          option(value="time") Shortest Cooking Time
+    p.muted#savedSummary
+    .recipe-grid#savedGrid
+    .empty-state#savedEmpty(hidden)
+      h2 No saved recipes found
+      p Save recipes from the Home, Search Results, or Recipe Details page.
+      a.btn.btn-coral(href="recipe-search-matches.html") Browse Recipes →

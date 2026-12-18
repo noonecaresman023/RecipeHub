@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFFAEF">
+    <title>My Profile | RecipeHub</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages/profile.css">
+    <script src="assets/js/common.js" defer></script>
+    <script src="assets/js/account.js" defer></script>
+  </head>
+  <body data-page="profile">
+    <header class="site-header">
+      <div class="nav-inner"><a class="logo" href="home.html" aria-label="RecipeHub Home">Recipe<span>Hub</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="search-recipes.html">Find Recipes</a><a href="recipe-search-matches.html">Recipes</a><a class="account-only" href="saved-recipes.html" hidden>Saved</a></nav>
+        <div class="nav-actions"><span class="nav-account" id="navAccount"></span>
+          <button class="icon-button" id="profileToggle" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profileMenu">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" fill="currentColor"></circle>
+              <path d="M3 21v-3c0-4 4-6 9-6s9 2 9 6v3z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="profile-menu" id="profileMenu" hidden><strong id="menuGreeting">RecipeHub</strong><small id="menuSubtitle">Guest</small><a class="guest-only" href="sign-in.html">Sign In</a><a class="guest-only" href="sign-up.html">Create an Account</a><a class="account-only" href="profile.html" hidden>My Profile</a><a class="account-only" href="saved-recipes.html" hidden>♡ Saved Recipes</a><a class="account-only" href="my-recipes.html" hidden>My Recipes</a><a class="account-only" href="meal-planner.html" hidden>Meal Planner</a>
+            <div class="menu-separator"></div><a href="search-recipes.html">Find Recipes</a>
+            <button class="account-only" id="signOut" type="button" hidden>Log Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="account-title">
+        <div>
+          <p class="eyebrow">MY RECIPEHUB ACCOUNT</p>
+          <h1>My Profile</h1>
+          <p class="muted">Manage your cooking profile and explore your collection.</p>
+        </div><a class="btn btn-mint" href="saved-recipes.html">♡ View Saved Recipes</a>
+      </section>
+      <div class="account-layout">
+        <aside class="profile-card">
+          <div class="avatar-circle">DU</div>
+          <h2 id="profileName">Demo User</h2>
+          <p class="muted" id="profileEmail">demo@recipehub.com</p><span class="pill">Home Cook</span>
+          <p class="profile-bio" id="profileBio">I enjoy finding easy, delicious meals to make at home.</p>
+          <div class="stats-row"><a href="saved-recipes.html"><strong id="savedCount">0</strong><small>Saved</small></a><a href="my-recipes.html"><strong id="ownCount">0</strong><small>My Recipes</small></a><a href="meal-planner.html"><strong id="planCount">0</strong><small>Planned</small></a></div>
+        </aside>
+        <div class="profile-details">
+          <section class="account-card">
+            <div class="card-top">
+              <h2>Account Information</h2>
+              <button class="btn btn-outline" id="editProfileBtn" type="button">Edit Profile</button>
+            </div>
+            <form id="profileForm">
+              <label for="displayName">Display Name</label>
+              <input id="displayName" name="name" required disabled>
+              <label for="displayEmail">Email Address</label>
+              <input id="displayEmail" type="email" disabled>
+              <label for="displayBio">About Me</label>
+              <textarea id="displayBio" name="bio" rows="3" disabled></textarea>
+              <button class="btn btn-coral" id="saveProfileBtn" type="submit" hidden>Save Changes</button>
+            </form>
+          </section>
+          <section class="account-card">
+            <h2>Cooking Preferences</h2>
+            <form id="preferencesForm">
+              <label for="dietPreference">Dietary Preference</label>
+              <select id="dietPreference" name="diet">
+                <option>Any</option>
+                <option>Vegetarian</option>
+                <option>Vegan</option>
+                <option>High Protein</option>
+              </select>
+              <label for="cookPreference">Preferred Cooking Time</label>
+              <select id="cookPreference" name="time">
+                <option>Any</option>
+                <option>Under 15 minutes</option>
+                <option>Under 30 minutes</option>
+                <option>Under 60 minutes</option>
+              </select>
+              <label for="cuisinePreference">Favorite Cuisine</label>
+              <select id="cuisinePreference" name="cuisine">
+                <option>Any</option>
+                <option>Italian</option>
+                <option>Asian</option>
+                <option>Mexican</option>
+                <option>American</option>
+              </select>
+              <button class="btn btn-dark" type="submit">Save Preferences</button>
+            </form>
+          </section>
+          <section class="account-card">
+            <h2>Quick Links</h2>
+            <div class="quick-links"><a href="saved-recipes.html">♡ Saved Recipes →</a><a href="my-recipes.html">◈ My Shared Recipes →</a><a href="meal-planner.html">▦ Meal Planner →</a>
+              <button id="profileLogout" type="button">Log Out →</button>
+            </div>
+          </section>
+          <p class="demo-note">Demo only. Your preferences and recipes are stored in this browser, not on a server.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner"><span>© RecipeHub · Desktop wireframe prototype</span><a href="index.html">Welcome</a><a href="search-recipes.html">Find Recipes</a></div>
+    </footer>
+  </body>
+</html>
