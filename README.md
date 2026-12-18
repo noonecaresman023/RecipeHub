@@ -1,19 +1,5 @@
 # RecipeHub — Desktop Pug Prototype
 
-A **desktop-first**, seven-screen interactive wireframe built directly from the supplied RecipeHub sketch. It uses one **Pug template per screen**, a **page stylesheet per screen**, shared layouts/includes, and small vanilla JavaScript modules. There is no framework and no backend.
-
-## Screens and flows
-
-| Screen | File | Interaction |
-|---|---|---|
-| Welcome / Sign In | `index.pug` | Get Started → Create Account; Sign In → Sign In; Browse → Home |
-| Create Account | `sign-up.pug` | Validate name, email, matching password → Home |
-| Sign In | `sign-in.pug` | Demo email/password → Home |
-| Home | `home.pug` | Explore Recipes → Find a Recipe; Featured recipe → Details |
-| Find a Recipe | `search-recipes.pug` | Search keywords, dietary preference and time → Matches; reset filters |
-| Recipe Matches | `recipe-search-matches.pug` | Sort results; view or save recipe; Edit Filters → Search |
-| Recipe Details | `recipe-details.pug` | Save Recipe; Add to Meal Plan via dialog; back to matches |
-
 The account forms are **demonstration-only**, not real authentication. Saved recipes, simulated account name, and meal plans are stored only in the visitor's browser via `localStorage`.
 
 ## Local development
